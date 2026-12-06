@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">TAXCYCLE project placeholder</title>
+  <desc id="desc">A stylized dashboard mockup for the TAXCYCLE tricycle metering system.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A3540"/>
+      <stop offset=".6" stop-color="#6B4453"/>
+      <stop offset="1" stop-color="#D96C93"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5A2E40"/>
+      <stop offset="1" stop-color="#B04A72"/>
+    </linearGradient>
+    <linearGradient id="route" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F8BBD0"/>
+      <stop offset="1" stop-color="#F8BBD0"/>
+    </linearGradient>
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0V50" fill="none" stroke="#fff" stroke-opacity=".06"/>
+    </pattern>
+    <filter id="glow"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <circle cx="1050" cy="90" r="220" fill="#EC8EAD" opacity=".25"/>
+  <circle cx="100" cy="740" r="240" fill="#F8BBD0" opacity=".16"/>
+  <g transform="translate(120 92)">
+    <rect width="960" height="616" rx="28" fill="#3A1A2B" stroke="#D98BA6" stroke-opacity=".5"/>
+    <rect x="24" y="24" width="912" height="568" rx="18" fill="url(#screen)"/>
+    <circle cx="56" cy="54" r="6" fill="#ff6b6b"/>
+    <circle cx="78" cy="54" r="6" fill="#ffd166"/>
+    <circle cx="100" cy="54" r="6" fill="#4ade80"/>
+    <text x="132" y="60" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#F8BBD0" letter-spacing="2">TAXCYCLE • FARE MONITOR</text>
+    <rect x="56" y="92" width="390" height="238" rx="18" fill="#4A3540" stroke="#F8BBD0" stroke-opacity=".35"/>
+    <text x="82" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#E8B7C9" letter-spacing="2">CURRENT FARE</text>
+    <text x="80" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="78" font-weight="700" fill="#ffffff">₱ 48<tspan font-size="32" fill="#F8BBD0">.50</tspan></text>
+    <text x="82" y="264" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#E8B7C9">DISTANCE 6.4 km  •  FLAG-DOWN RATE</text>
+    <rect x="82" y="288" width="330" height="10" rx="5" fill="#B04A72"/>
+    <rect x="82" y="288" width="214" height="10" rx="5" fill="url(#route)"/>
+    <rect x="482" y="92" width="420" height="112" rx="18" fill="#4A3540" stroke="#F8BBD0" stroke-opacity=".35"/>
+    <text x="508" y="130" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#E8B7C9" letter-spacing="2">GPS STATUS</text>
+    <circle cx="524" cy="166" r="8" fill="#4ade80" filter="url(#glow)"/>
+    <text x="544" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600" fill="#fff">Signal locked</text>
+    <text x="808" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#F8BBD0">NEO-M8N</text>
+    <rect x="482" y="224" width="420" height="106" rx="18" fill="#4A3540" stroke="#F8BBD0" stroke-opacity=".35"/>
+    <text x="508" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#E8B7C9" letter-spacing="2">SYSTEM</text>
+    <text x="508" y="300" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#fff">ESP32 • DS3231 RTC • GLCD 128×64</text>
+    <rect x="56" y="362" width="846" height="200" rx="18" fill="#4A3540" stroke="#F8BBD0" stroke-opacity=".35"/>
+    <text x="82" y="400" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#E8B7C9" letter-spacing="2">ROUTE MONITOR</text>
+    <path d="M110 512 C 250 430, 330 540, 460 470 S 690 410, 840 492" fill="none" stroke="#C2577F" stroke-width="18" stroke-linecap="round"/>
+    <path d="M110 512 C 250 430, 330 540, 460 470 S 690 410, 840 492" fill="none" stroke="url(#route)" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 12"/>
+    <circle cx="110" cy="512" r="11" fill="#F8BBD0"/>
+    <circle cx="840" cy="492" r="11" fill="#4ade80"/>
+    <g transform="translate(452 438)">
+      <path d="M16 0C7 0 0 7 0 16c0 12 16 30 16 30s16-18 16-30c0-9-7-16-16-16Z" fill="#F8BBD0"/>
+      <circle cx="16" cy="16" r="6" fill="#4A3540"/>
+    </g>
+    <text x="82" y="536" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#E8B7C9">Origin</text>
+    <text x="786" y="536" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#E8B7C9">Destination</text>
+    <text x="56" y="604" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#D98BA6">Embedded fare transparency • distance tracking • accurate computation</text>
+  </g>
+</svg>

@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal e-portfolio of Prince Errol Modimel M. Raymundo, a Computer Engineering graduate from Sultan Kudarat State University. Explore projects, skills, certifications, and experience.">
+  <meta name="author" content="Prince Errol Modimel M. Raymundo">
+  <meta name="theme-color" content="#C2577F">
+  <meta property="og:title" content="Prince Errol Raymundo | Computer Engineering Portfolio">
+  <meta property="og:description" content="Turning Ideas into Innovation, One Line of Code at a Time.">
+  <meta property="og:type" content="website">
+  <title>Prince Errol Raymundo | Computer Engineering Portfolio</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Reusable icon sprite. Icons are Lucide-style inline SVGs to avoid extra dependencies. -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2.1Z"/></symbol>
+    <symbol id="icon-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-3.3 0-6 2.7-6 6v3H5v4h3v7h4v-7h3l1-4h-4V9c0-.6.4-1 1-1Z"/></symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M6.5 8.5A2.5 2.5 0 1 0 6.5 3a2.5 2.5 0 0 0 0 5.5ZM4.5 21h4V10h-4v11ZM10.5 10h3.8v1.5h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-4.8c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V10Z"/></symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5Z"/></symbol>
+    <symbol id="icon-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14"/></symbol>
+    <symbol id="icon-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="icon-wifi" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01M2 9a15 15 0 0 1 20 0"/></symbol>
+    <symbol id="icon-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+    <symbol id="icon-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+    <symbol id="icon-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.3 2.3-2.1-.5-.5-2.1 2.3-2.3-.4-.4Z"/></symbol>
+    <symbol id="icon-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3v-7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4h14a4 4 0 0 1 4 4v8Z"/></symbol>
+    <symbol id="icon-lightbulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8.5 14.5A6 6 0 1 1 15.5 14.5C14.5 15.3 14 16 14 18h-4c0-2-.5-2.7-1.5-3.5Z"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></symbol>
+    <symbol id="icon-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 0-4H13a2 2 0 0 1 0-4h3a5 5 0 0 0 5-5c0-3-4-5-9-5Z"/><circle cx="7.5" cy="10.5" r=".5"/><circle cx="9.5" cy="6.5" r=".5"/><circle cx="14.5" cy="6.5" r=".5"/></symbol>
+    <symbol id="icon-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5.2A3 3 0 0 0 6 18a3 3 0 0 0 6 0V7a3 3 0 0 0-3-3ZM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5.2A3 3 0 0 1 18 18a3 3 0 0 1-6 0V7a3 3 0 0 1 3-3Z"/></symbol>
+    <symbol id="icon-graduation" viewBox="0 0 24 24"><path d="m2 10 10-5 10 5-10 5-10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5M22 10v6"/></symbol>
+    <symbol id="icon-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="m8.2 13-1.7 8 5.5-3 5.5 3-1.7-8"/></symbol>
+    <symbol id="icon-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="icon-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></symbol>
+    <symbol id="icon-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8L4 5Z"/></symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="icon-quote" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5H3v8h4c0 4-2 5-4 5v3ZM14 21c3 0 7-1 7-8V5h-7v8h4c0 4-2 5-4 5v3Z"/></symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></symbol>
+    <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1L12 21l7.7-7.6 1.1-1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="icon-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="icon-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></symbol>
+  </svg>
+
+  <!-- ============================= HEADER / NAVIGATION ============================= -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Go to home">
+        <span class="brand-mark">B2</span>
+        <span class="brand-copy">
+          <span class="brand-name">Prince Errol</span>
+          <span class="brand-sub">Computer Engineering</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link active" href="#home">Home</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#skills">Skills</a></li>
+          <li><a class="nav-link" href="#education">Education</a></li>
+          <li><a class="nav-link" href="#projects">Projects</a></li>
+          <li><a class="nav-link" href="#achievements">Achievements</a></li>
+          <li><a class="nav-link" href="#experience">Experience</a></li>
+          <li><a class="nav-link" href="#resume">Resume</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+        </button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+          <svg class="icon nav-toggle-open" aria-hidden="true"><use href="#icon-menu"></use></svg>
+          <svg class="icon nav-toggle-close" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ============================= HERO ============================= -->
+    <section class="hero section" id="home">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="orb orb-one"></span>
+        <span class="orb orb-two"></span>
+        <span class="hero-grid-pattern"></span>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Hello, I'm</p>
+          <h1>Prince Errol <span class="text-gradient">Modimel M.</span> Raymundo</h1>
+          <p class="hero-role">
+            <span class="role-prefix">I am a</span>
+            <span class="typing-wrap">
+              <span id="typing-text" class="typing-text" aria-live="polite"></span><span class="typing-cursor" aria-hidden="true"></span>
+            </span>
+          </p>
+          <p class="hero-intro">
+            A Computer Engineering graduate from Sultan Kudarat State University with a passion for
+            technology, innovation, and practical problem-solving. I enjoy learning new tools and
+            building solutions that make everyday tasks clearer, smarter, and more efficient.
+          </p>
+          <blockquote class="tagline">
+            <svg class="icon" aria-hidden="true"><use href="#icon-quote"></use></svg>
+            <span>Turning Ideas into Innovation, One Line of Code at a Time.</span>
+          </blockquote>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              View My Portfolio
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+            </a>
+            <a class="btn btn-secondary" href="documents/resume.pdf" download>
+              Download My Resume
+              <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
+            </a>
+          </div>
+
+          <div class="hero-socials" aria-label="Social links">
+            <a href="mailto:your.email@example.com" aria-label="Email me" title="Replace with your email address">
+              <svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>
+            </a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Replace with your Facebook profile link">
+              <svg class="icon brand-icon" aria-hidden="true"><use href="#icon-facebook"></use></svg>
+            </a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="Replace with your LinkedIn profile link">
+              <svg class="icon brand-icon" aria-hidden="true"><use href="#icon-linkedin"></use></svg>
+            </a>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="Replace with your GitHub profile link">
+              <svg class="icon brand-icon" aria-hidden="true"><use href="#icon-github"></use></svg>
+            </a>
+            <span class="hero-social-line" aria-hidden="true"></span>
+            <span class="hero-social-note">Let's connect</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" data-reveal data-reveal-delay="150">
+          <div class="hero-visual-glow" aria-hidden="true"></div>
+          <div class="profile-orbit" aria-hidden="true">
+            <span class="orbit-ring orbit-ring-one"></span>
+            <span class="orbit-ring orbit-ring-two"></span>
+            <span class="orbit-dot"></span>
+          </div>
+          <div class="profile-frame">
+            <img src="profile%20pic.jpg" alt="Portrait of Prince Errol Modimel M. Raymundo" width="1179" height="1451">
+            <span class="profile-status"><span class="status-dot"></span> Open to opportunities</span>
+          </div>
+          <div class="floating-chip chip-one">
+            <svg class="icon" aria-hidden="true"><use href="#icon-graduation"></use></svg>
+            <span><strong>BS Computer Engineering</strong><small>SKSU • Isulan Campus</small></span>
+          </div>
+          <div class="floating-chip chip-two">
+            <svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg>
+            <span><strong>Civil Service Professional</strong><small>Eligibility Passer</small></span>
+          </div>
+          <div class="floating-chip chip-three">
+            <svg class="icon" aria-hidden="true"><use href="#icon-award"></use></svg>
+            <span><strong>NC II</strong><small>Computer Systems Servicing</small></span>
+          </div>
+          <div class="code-card" aria-hidden="true">
+            <div class="code-card-top"><span></span><span></span><span></span><small>portfolio.js</small></div>
+            <pre><code><span class="code-key">const</span> developer = {
+  name: <span class="code-str">"Prince Errol"</span>,
+  nickname: <span class="code-str">"B2"</span>,
+  field: <span class="code-str">"Computer Engineering"</span>,
+  mindset: <span class="code-str">"Keep learning"</span>
+};</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-stats" data-reveal>
+        <div class="stat">
+          <span class="stat-value" data-count="1">1</span>
+          <span class="stat-label">Engineering Degree</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" data-count="2">2</span>
+          <span class="stat-label">Professional Certifications</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" data-count="3">3</span>
+          <span class="stat-label">Featured Projects</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" data-count="4">4</span>
+          <span class="stat-label">Leadership Roles</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= ABOUT ============================= -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> About me</p>
+          <h2>A builder at heart, <span class="text-gradient">a learner by design.</span></h2>
+          <p>Get to know the person behind the projects, the code, and the curiosity.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-media" data-reveal>
+            <div class="about-image-card">
+              <img src="profile%20pic.jpg" alt="Portrait of Prince Errol Modimel M. Raymundo" width="1179" height="1451" loading="lazy">
+              <div class="about-image-overlay">
+                <span class="about-badge"><svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg> B2</span>
+                <p>Computer Engineering Graduate</p>
+              </div>
+            </div>
+            <div class="about-mini-card">
+              <svg class="icon" aria-hidden="true"><use href="#icon-map-pin"></use></svg>
+              <span><strong>Based in the Philippines</strong><small>Open to remote and on-site opportunities</small></span>
+            </div>
+          </div>
+
+          <div class="about-content" data-reveal data-reveal-delay="120">
+            <h3>Hi, I'm Prince Errol — but you can call me <span class="text-gradient">B2</span>.</h3>
+            <p>
+              I am a Bachelor of Science in Computer Engineering graduate from
+              <strong>Sultan Kudarat State University (SKSU), Isulan Campus</strong>. My journey in
+              technology has been shaped by a genuine curiosity about how hardware and software work
+              together to solve real problems.
+            </p>
+            <p>
+              During my internship at <strong>Globe Telecom RSC in Davao</strong>, I gained valuable
+              exposure to a professional ICT environment and learned the importance of communication,
+              adaptability, and careful problem-solving. I am also a
+              <strong>Civil Service Professional passer</strong> and a holder of
+              <strong>NC II in Computer Systems Servicing</strong>.
+            </p>
+            <p>
+              Outside of academics, I enjoy exploring new technologies, tinkering with computer
+              hardware, designing simple interfaces, and learning through hands-on projects. I am
+              interested in Computer Engineering, Information Technology, Technical Support, Web
+              Development, and Information Systems.
+            </p>
+
+            <div class="about-facts">
+              <div class="fact">
+                <svg class="icon" aria-hidden="true"><use href="#icon-graduation"></use></svg>
+                <span><small>Degree</small><strong>BS Computer Engineering</strong></span>
+              </div>
+              <div class="fact">
+                <svg class="icon" aria-hidden="true"><use href="#icon-globe"></use></svg>
+                <span><small>University</small><strong>SKSU • Isulan Campus</strong></span>
+              </div>
+              <div class="fact">
+                <svg class="icon" aria-hidden="true"><use href="#icon-briefcase"></use></svg>
+                <span><small>Internship</small><strong>Globe Telecom RSC • Davao</strong></span>
+              </div>
+              <div class="fact">
+                <svg class="icon" aria-hidden="true"><use href="#icon-award"></use></svg>
+                <span><small>Certifications</small><strong>Civil Service • NC II CSS</strong></span>
+              </div>
+            </div>
+
+            <div class="mission-card">
+              <div class="mission-icon"><svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg></div>
+              <div>
+                <p class="mission-label">Personal mission</p>
+                <p>
+                  To keep growing as a technology professional, build useful solutions with empathy,
+                  and use my skills to make technology more accessible and understandable for others.
+                </p>
+              </div>
+            </div>
+
+            <div class="about-tags" aria-label="Career interests">
+              <span>Computer Engineering</span>
+              <span>Information Technology</span>
+              <span>Technical Support</span>
+              <span>Web Development</span>
+              <span>Information Systems</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= SKILLS ============================= -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> My skills</p>
+          <h2>Tools I use to <span class="text-gradient">turn ideas into output.</span></h2>
+          <p>
+            A mix of technical foundations and people skills developed through coursework,
+            projects, leadership, and on-the-job training.
+          </p>
+        </div>
+
+        <div class="skills-layout">
+          <div class="skill-panel" data-reveal>
+            <div class="panel-heading">
+              <div class="panel-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg></div>
+              <div>
+                <h3>Technical Skills</h3>
+                <p>Development, systems, and support fundamentals</p>
+              </div>
+            </div>
+
+            <div class="skill-list">
+              <div class="skill-row" data-level="82">
+                <div class="skill-meta">
+                  <span class="skill-name"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg> HTML</span>
+                  <span class="skill-percent">82%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="HTML skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82"><span class="skill-fill"></span></div>
+              </div>
+              <div class="skill-row" data-level="80">
+                <div class="skill-meta">
+                  <span class="skill-name"><svg class="icon" aria-hidden="true"><use href="#icon-palette"></use></svg> CSS</span>
+                  <span class="skill-percent">80%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="CSS skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><span class="skill-fill"></span></div>
+              </div>
+              <div class="skill-row" data-level="76">
+                <div class="skill-meta">
+                  <span class="skill-name"><svg class="icon" aria-hidden="true"><use href="#icon-terminal"></use></svg> JavaScript</span>
+                  <span class="skill-percent">76%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="JavaScript skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="76"><span class="skill-fill"></span></div>
+              </div>
+              <div class="skill-row" data-level="70">
+                <div class="skill-meta">
+                  <span class="skill-name"><svg class="icon" aria-hidden="true"><use href="#icon-globe"></use></svg> PHP</span>
+                  <span class="skill-percent">70%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="PHP skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><span class="skill-fill"></span></div>
+              </div>
+              <div class="skill-row" data-level="72">
+                <div class="skill-meta">
+                  <span class="skill-name"><svg class="icon" aria-hidden="true"><use href="#icon-database"></use></svg> MySQL</span>
+                  <span class="skill-percent">72%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="MySQL skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72"><span class="skill-fill"></span></div>
+              </div>
+              <div class="skill-row" data-level="74">
+                <div class="skill-meta">
+                  <span class="skill-name"><svg class="icon" aria-hidden="true"><use href="#icon-cpu"></use></svg> C++</span>
+                  <span class="skill-percent">74%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="C++ skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="74"><span class="skill-fill"></span></div>
+              </div>
+              <div class="skill-row" data-level="84">
+                <div class="skill-meta">
+                  <span class="skill-name"><svg class="icon" aria-hidden="true"><use href="#icon-wrench"></use></svg> Hardware Troubleshooting</span>
+                  <span class="skill-percent">84%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="Computer hardware troubleshooting skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="84"><span class="skill-fill"></span></div>
+              </div>
+              <div class="skill-row" data-level="84">
+                <div class="skill-meta">
+                  <span class="skill-name"><svg class="icon" aria-hidden="true"><use href="#icon-monitor"></use></svg> Computer System Servicing</span>
+                  <span class="skill-percent">84%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="Computer system servicing skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="84"><span class="skill-fill"></span></div>
+              </div>
+              <div class="skill-row" data-level="78">
+                <div class="skill-meta">
+                  <span class="skill-name"><svg class="icon" aria-hidden="true"><use href="#icon-layers"></use></svg> Microsoft Office</span>
+                  <span class="skill-percent">78%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="Microsoft Office skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="78"><span class="skill-fill"></span></div>
+              </div>
+              <div class="skill-row" data-level="68">
+                <div class="skill-meta">
+                  <span class="skill-name"><svg class="icon" aria-hidden="true"><use href="#icon-wifi"></use></svg> Basic Networking</span>
+                  <span class="skill-percent">68%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="Basic networking skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68"><span class="skill-fill"></span></div>
+              </div>
+            </div>
+            <p class="editable-note"><svg class="icon" aria-hidden="true"><use href="#icon-lightbulb"></use></svg> Skill levels are editable placeholders. Update each <code>data-level</code> value in <code>index.html</code>.</p>
+          </div>
+
+          <div class="skill-panel" data-reveal data-reveal-delay="120">
+            <div class="panel-heading">
+              <div class="panel-icon"><svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg></div>
+              <div>
+                <h3>Soft Skills</h3>
+                <p>How I work with people and problems</p>
+              </div>
+            </div>
+
+            <div class="skill-list">
+              <div class="skill-row" data-level="88">
+                <div class="skill-meta">
+                  <span class="skill-name"><svg class="icon" aria-hidden="true"><use href="#icon-message"></use></svg> Communication</span>
+                  <span class="skill-percent">88%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="Communication skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88"><span class="skill-fill"></span></div>
+              </div>
+              <div class="skill-row" data-level="85">
+                <div class="skill-meta">
+                  <span class="skill-name"><svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg> Leadership</span>
+                  <span class="skill-percent">85%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="Leadership skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"><span class="skill-fill"></span></div>
+              </div>
+              <div class="skill-row" data-level="88">
+                <div class="skill-meta">
+                  <span class="skill-name"><svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg> Teamwork</span>
+                  <span class="skill-percent">88%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="Teamwork skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88"><span class="skill-fill"></span></div>
+              </div>
+              <div class="skill-row" data-level="86">
+                <div class="skill-meta">
+                  <span class="skill-name"><svg class="icon" aria-hidden="true"><use href="#icon-lightbulb"></use></svg> Problem-Solving</span>
+                  <span class="skill-percent">86%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="Problem-solving skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="86"><span class="skill-fill"></span></div>
+              </div>
+              <div class="skill-row" data-level="84">
+                <div class="skill-meta">
+                  <span class="skill-name"><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg> Time Management</span>
+                  <span class="skill-percent">84%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="Time management skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="84"><span class="skill-fill"></span></div>
+              </div>
+              <div class="skill-row" data-level="86">
+                <div class="skill-meta">
+                  <span class="skill-name"><svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg> Adaptability</span>
+                  <span class="skill-percent">86%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="Adaptability skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="86"><span class="skill-fill"></span></div>
+              </div>
+              <div class="skill-row" data-level="85">
+                <div class="skill-meta">
+                  <span class="skill-name"><svg class="icon" aria-hidden="true"><use href="#icon-palette"></use></svg> Creativity</span>
+                  <span class="skill-percent">85%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="Creativity skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"><span class="skill-fill"></span></div>
+              </div>
+              <div class="skill-row" data-level="87">
+                <div class="skill-meta">
+                  <span class="skill-name"><svg class="icon" aria-hidden="true"><use href="#icon-brain"></use></svg> Critical Thinking</span>
+                  <span class="skill-percent">87%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-label="Critical thinking skill level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="87"><span class="skill-fill"></span></div>
+              </div>
+            </div>
+
+            <div class="soft-skill-note">
+              <svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg>
+              <p>Built through group projects, student leadership, and professional internship experience.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= EDUCATION ============================= -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Educational background</p>
+          <h2>A journey built on <span class="text-gradient">curiosity and consistency.</span></h2>
+          <p>My academic path from elementary school to a Computer Engineering degree.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item" data-reveal>
+            <div class="timeline-marker"><svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg></div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-level">Elementary Education</span>
+                <span class="timeline-year"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> [Year] – [Year]</span>
+              </div>
+              <h3>Esperanza Central School</h3>
+              <p>Built the foundation of my curiosity, discipline, and love for learning.</p>
+              <span class="timeline-placeholder">Editable placeholder: add graduation year or honors.</span>
+            </div>
+          </article>
+
+          <article class="timeline-item" data-reveal data-reveal-delay="80">
+            <div class="timeline-marker"><svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg></div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-level">Junior High School</span>
+                <span class="timeline-year"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> [Year] – [Year]</span>
+              </div>
+              <h3>Esperanza National High School</h3>
+              <p>Developed foundational academic skills and an early interest in technology.</p>
+              <span class="timeline-placeholder">Editable placeholder: add graduation year or achievements.</span>
+            </div>
+          </article>
+
+          <article class="timeline-item" data-reveal data-reveal-delay="160">
+            <div class="timeline-marker"><svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg></div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-level">Senior High School</span>
+                <span class="timeline-year"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> [Year] – [Year]</span>
+              </div>
+              <h3>Esperanza National High School</h3>
+              <p>Strengthened my problem-solving skills and prepared for engineering studies.</p>
+              <span class="timeline-placeholder">Editable placeholder: add strand, graduation year, or honors.</span>
+            </div>
+          </article>
+
+          <article class="timeline-item timeline-item-featured" data-reveal data-reveal-delay="240">
+            <div class="timeline-marker"><svg class="icon" aria-hidden="true"><use href="#icon-graduation"></use></svg></div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-level">College</span>
+                <span class="timeline-year"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> [Year] – [Year]</span>
+              </div>
+              <h3>Bachelor of Science in Computer Engineering</h3>
+              <p class="timeline-school">Sultan Kudarat State University (SKSU), Isulan Campus</p>
+              <p>
+                Focused on embedded systems, computer hardware, programming, networking, and
+                information systems. Completed an internship at Globe Telecom RSC – Davao.
+              </p>
+              <div class="timeline-tags">
+                <span>Embedded Systems</span>
+                <span>Programming</span>
+                <span>Networking</span>
+                <span>Hardware</span>
+              </div>
+              <span class="timeline-placeholder">Editable placeholder: add graduation date or academic distinction.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= PROJECTS ============================= -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> My projects</p>
+          <h2>Selected work that <span class="text-gradient">solves real problems.</span></h2>
+          <p>From embedded systems to interactive web experiences, here are projects that shaped my learning.</p>
+        </div>
+
+        <div class="project-filters" data-reveal aria-label="Filter projects">
+          <button class="filter-btn active" type="button" data-filter="all">
+            <svg class="icon" aria-hidden="true"><use href="#icon-filter"></use></svg> All Projects
+          </button>
+          <button class="filter-btn" type="button" data-filter="embedded">Embedded Systems</button>
+          <button class="filter-btn" type="button" data-filter="web">Web Development</button>
+        </div>
+
+        <div class="project-grid" id="project-grid">
+          <article class="project-card" data-category="embedded" data-project="taxcycle" data-reveal>
+            <div class="project-image">
+              <img src="images/taxcycle.svg" alt="TAXCYCLE tricycle metering dashboard placeholder" width="1200" height="800" loading="lazy">
+              <span class="project-category">Embedded Systems</span>
+              <button class="project-image-btn" type="button" data-modal-open="taxcycle" data-modal-tab="overview" aria-label="Preview TAXCYCLE project">
+                <svg class="icon" aria-hidden="true"><use href="#icon-external-link"></use></svg>
+              </button>
+            </div>
+            <div class="project-body">
+              <h3>TAXCYCLE</h3>
+              <p class="project-subtitle">Innovative Tricycle Metering System for Fair Fare Monitoring</p>
+              <p class="project-desc">
+                An embedded-system-based fare metering solution designed to improve fare
+                transparency, distance monitoring, and accurate fare computation.
+              </p>
+              <div class="tech-tags">
+                <span>ESP32</span><span>GPS NEO-M8N</span><span>C/C++</span><span>GLCD 128×64</span><span>DS3231 RTC</span>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-sm btn-primary" type="button" data-modal-open="taxcycle" data-modal-tab="overview">View Project</button>
+                <button class="btn btn-sm btn-ghost" type="button" data-modal-open="taxcycle" data-modal-tab="details">View Details</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="web" data-project="logic-gates" data-reveal data-reveal-delay="80">
+            <div class="project-image">
+              <img src="images/logic-gates.svg" alt="Interactive Logic Gates Learning System placeholder" width="1200" height="800" loading="lazy">
+              <span class="project-category">Web Development</span>
+              <button class="project-image-btn" type="button" data-modal-open="logic-gates" data-modal-tab="overview" aria-label="Preview Interactive Logic Gates Learning System">
+                <svg class="icon" aria-hidden="true"><use href="#icon-external-link"></use></svg>
+              </button>
+            </div>
+            <div class="project-body">
+              <h3>Interactive Logic Gates Learning System</h3>
+              <p class="project-subtitle">A visual way to learn digital logic</p>
+              <p class="project-desc">
+                An interactive educational web application designed to help students understand
+                digital logic gates through truth tables, Boolean expressions, and Karnaugh maps.
+              </p>
+              <div class="tech-tags">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-sm btn-primary" type="button" data-modal-open="logic-gates" data-modal-tab="overview">View Project</button>
+                <button class="btn btn-sm btn-ghost" type="button" data-modal-open="logic-gates" data-modal-tab="details">View Details</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="web" data-project="birthday" data-reveal data-reveal-delay="160">
+            <div class="project-image">
+              <img src="images/birthday-website.svg" alt="Interactive Birthday Invitation Website placeholder" width="1200" height="800" loading="lazy">
+              <span class="project-category">Web Development</span>
+              <button class="project-image-btn" type="button" data-modal-open="birthday" data-modal-tab="overview" aria-label="Preview Interactive Birthday Invitation Website">
+                <svg class="icon" aria-hidden="true"><use href="#icon-external-link"></use></svg>
+              </button>
+            </div>
+            <div class="project-body">
+              <h3>Interactive Birthday Invitation Website</h3>
+              <p class="project-subtitle">A small idea with a lot of personality</p>
+              <p class="project-desc">
+                A creative and interactive website featuring an animated birthday greeting,
+                personalized messages, and interactive buttons.
+              </p>
+              <div class="tech-tags">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-sm btn-primary" type="button" data-modal-open="birthday" data-modal-tab="overview">View Project</button>
+                <button class="btn btn-sm btn-ghost" type="button" data-modal-open="birthday" data-modal-tab="details">View Details</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="project-empty" id="project-empty" hidden>No projects found in this category.</p>
+      </div>
+    </section>
+
+    <!-- ============================= ACHIEVEMENTS ============================= -->
+    <section class="section" id="achievements">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Achievements & certifications</p>
+          <h2>Milestones that <span class="text-gradient">shaped my journey.</span></h2>
+          <p>Certifications, eligibility, and leadership experiences that strengthened my professional foundation.</p>
+        </div>
+
+        <div class="cert-grid">
+          <article class="cert-card" data-reveal>
+            <div class="cert-art cert-art-blue">
+              <svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg>
+              <span>Certificate Preview</span>
+              <small>Replace with image</small>
+            </div>
+            <div class="cert-body">
+              <span class="cert-type">Professional Eligibility</span>
+              <h3>Civil Service Professional</h3>
+              <p>Passer of the Civil Service Professional examination.</p>
+              <span class="cert-date">[Year passed]</span>
+            </div>
+          </article>
+
+          <article class="cert-card" data-reveal data-reveal-delay="80">
+            <div class="cert-art cert-art-cyan">
+              <svg class="icon" aria-hidden="true"><use href="#icon-monitor"></use></svg>
+              <span>Certificate Preview</span>
+              <small>Replace with image</small>
+            </div>
+            <div class="cert-body">
+              <span class="cert-type">Technical Certification</span>
+              <h3>NC II Computer Systems Servicing</h3>
+              <p>National Certificate II in Computer Systems Servicing.</p>
+              <span class="cert-date">[Year awarded]</span>
+            </div>
+          </article>
+
+          <article class="cert-card" data-reveal data-reveal-delay="160">
+            <div class="cert-art cert-art-navy">
+              <svg class="icon" aria-hidden="true"><use href="#icon-graduation"></use></svg>
+              <span>Diploma Preview</span>
+              <small>Replace with image</small>
+            </div>
+            <div class="cert-body">
+              <span class="cert-type">Academic Achievement</span>
+              <h3>BS Computer Engineering</h3>
+              <p>Sultan Kudarat State University, Isulan Campus.</p>
+              <span class="cert-date">[Graduation date]</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="leadership-block" data-reveal>
+          <div class="leadership-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span> Leadership experience</p>
+              <h3>Leadership beyond the classroom</h3>
+            </div>
+            <p>Organizational roles that taught me responsibility, communication, and service.</p>
+          </div>
+          <div class="leadership-grid">
+            <div class="leadership-card">
+              <div class="leadership-icon"><svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg></div>
+              <div><h4>Grade 11 SSLG Representative</h4><p>Former student leadership representative.</p></div>
+            </div>
+            <div class="leadership-card">
+              <div class="leadership-icon"><svg class="icon" aria-hidden="true"><use href="#icon-trophy"></use></svg></div>
+              <div><h4>STEPP Club Vice President</h4><p>Former officer of the STEPP Club.</p></div>
+            </div>
+            <div class="leadership-card">
+              <div class="leadership-icon"><svg class="icon" aria-hidden="true"><use href="#icon-message"></use></svg></div>
+              <div><h4>Public Information Officer</h4><p>Former communications officer.</p></div>
+            </div>
+            <div class="leadership-card">
+              <div class="leadership-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cpu"></use></svg></div>
+              <div><h4>ICpEP.SE 4th Year Representative</h4><p>Former Computer Engineering representative.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= EXPERIENCE ============================= -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Professional experience</p>
+          <h2>Learning in a <span class="text-gradient">real-world environment.</span></h2>
+          <p>My on-the-job training experience and the professional skills I continue to build.</p>
+        </div>
+
+        <div class="experience-layout">
+          <aside class="experience-company" data-reveal>
+            <div class="company-mark"><svg class="icon" aria-hidden="true"><use href="#icon-briefcase"></use></svg></div>
+            <span class="company-label">Internship / OJT</span>
+            <h3>Globe Telecom RSC</h3>
+            <p class="company-location"><svg class="icon" aria-hidden="true"><use href="#icon-map-pin"></use></svg> Davao, Philippines</p>
+            <div class="company-meta">
+              <span><small>Position</small><strong>Intern / On-the-Job Trainee</strong></span>
+              <span><small>Duration</small><strong>[Add dates]</strong></span>
+            </div>
+            <div class="company-tags">
+              <span>Telecommunications</span>
+              <span>ICT Exposure</span>
+              <span>Professional Growth</span>
+            </div>
+          </aside>
+
+          <div class="experience-content" data-reveal data-reveal-delay="120">
+            <div class="experience-card">
+              <div class="experience-card-head">
+                <div>
+                  <span class="experience-role">Intern / On-the-Job Trainee</span>
+                  <h3>Globe Telecom RSC – Davao</h3>
+                </div>
+                <span class="experience-date"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> [Add dates]</span>
+              </div>
+              <p>
+                Completed an internship at Globe Telecom RSC in Davao, gaining professional exposure
+                to a telecommunications and ICT environment. The experience strengthened my
+                communication, adaptability, and problem-solving skills while giving me a clearer
+                view of how technology supports real operations.
+              </p>
+              <div class="editable-panel">
+                <div class="editable-panel-head">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-lightbulb"></use></svg>
+                  <strong>Editable internship details</strong>
+                </div>
+                <p>Replace these placeholders with your actual responsibilities and learning outcomes.</p>
+                <ul class="placeholder-list">
+                  <li>[Add a specific task or responsibility]</li>
+                  <li>[Add a technical exposure or tool you used]</li>
+                  <li>[Add a professional learning experience]</li>
+                  <li>[Add a measurable outcome or project, if any]</li>
+                </ul>
+              </div>
+              <div class="experience-skills">
+                <span><svg class="icon" aria-hidden="true"><use href="#icon-check-circle"></use></svg> Technical Support</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#icon-check-circle"></use></svg> Communication</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#icon-check-circle"></use></svg> Documentation</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#icon-check-circle"></use></svg> Problem-Solving</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= RESUME ============================= -->
+    <section class="section" id="resume">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Resume / CV</p>
+          <h2>A snapshot of my <span class="text-gradient">professional profile.</span></h2>
+          <p>Download my resume for a complete overview of my education, skills, certifications, and experience.</p>
+        </div>
+
+        <div class="resume-layout">
+          <div class="resume-preview" data-reveal aria-label="Resume preview">
+            <div class="resume-paper">
+              <div class="resume-paper-head">
+                <div class="resume-initials">PR</div>
+                <div>
+                  <h3>Prince Errol Modimel M. Raymundo</h3>
+                  <p>Computer Engineering Graduate</p>
+                </div>
+              </div>
+              <div class="resume-contact-line">
+                <span><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg> your.email@example.com</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg> +63 9XX XXX XXXX</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#icon-map-pin"></use></svg> Municipality/City, Philippines</span>
+              </div>
+              <div class="resume-section">
+                <h4>Profile</h4>
+                <p>Computer Engineering graduate and Civil Service Professional passer with NC II Computer Systems Servicing. Interested in technical support, web development, and information systems.</p>
+              </div>
+              <div class="resume-section">
+                <h4>Education</h4>
+                <p><strong>BS Computer Engineering</strong> — Sultan Kudarat State University, Isulan Campus</p>
+              </div>
+              <div class="resume-section">
+                <h4>Technical Skills</h4>
+                <p>HTML, CSS, JavaScript, PHP, MySQL, C++, Hardware Troubleshooting, Computer System Servicing, Microsoft Office, Basic Networking</p>
+              </div>
+              <div class="resume-section">
+                <h4>Internship</h4>
+                <p><strong>Intern / OJT</strong> — Globe Telecom RSC, Davao</p>
+              </div>
+              <div class="resume-section">
+                <h4>Certifications</h4>
+                <p>Civil Service Professional Eligibility • NC II Computer Systems Servicing</p>
+              </div>
+            </div>
+            <span class="resume-preview-badge">Preview • Actual PDF available below</span>
+          </div>
+
+          <div class="resume-content" data-reveal data-reveal-delay="120">
+            <div class="resume-content-icon"><svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg></div>
+            <h3>My Curriculum Vitae</h3>
+            <p>
+              This resume includes my personal profile, educational background, technical skills,
+              internship experience, certifications, achievements, and contact information.
+            </p>
+            <ul class="resume-checklist">
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg> Personal profile and career interests</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg> Education and internship experience</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg> Technical and soft skills</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg> Certifications and leadership roles</li>
+            </ul>
+            <div class="resume-actions">
+              <a class="btn btn-primary" href="documents/resume.pdf" download>
+                Download My Resume
+                <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
+              </a>
+              <a class="btn btn-secondary" href="documents/resume.pdf" target="_blank" rel="noopener">
+                Open in Browser
+                <svg class="icon" aria-hidden="true"><use href="#icon-external-link"></use></svg>
+              </a>
+            </div>
+            <p class="resume-note">
+              <svg class="icon" aria-hidden="true"><use href="#icon-lightbulb"></use></svg>
+              Replace <code>documents/resume.pdf</code> with your latest resume whenever it changes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= CONTACT ============================= -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Contact me</p>
+          <h2>Let's build something <span class="text-gradient">meaningful together.</span></h2>
+          <p>Have a question, opportunity, or project in mind? Send a message and let's connect.</p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-info" data-reveal>
+            <h3>Get in touch</h3>
+            <p>I'm open to opportunities in Computer Engineering, IT support, web development, and information systems.</p>
+
+            <div class="contact-cards">
+              <a class="contact-card" href="mailto:your.email@example.com">
+                <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg></span>
+                <span><small>Email</small><strong>your.email@example.com</strong></span>
+              </a>
+              <div class="contact-card">
+                <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg></span>
+                <span><small>Contact number</small><strong>+63 9XX XXX XXXX</strong></span>
+              </div>
+              <div class="contact-card">
+                <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-map-pin"></use></svg></span>
+                <span><small>Location</small><strong>Municipality/City, Philippines</strong></span>
+              </div>
+            </div>
+
+            <div class="contact-socials">
+              <p>Find me online</p>
+              <div>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Replace with your Facebook profile link"><svg class="icon brand-icon" aria-hidden="true"><use href="#icon-facebook"></use></svg></a>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="Replace with your LinkedIn profile link"><svg class="icon brand-icon" aria-hidden="true"><use href="#icon-linkedin"></use></svg></a>
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="Replace with your GitHub profile link"><svg class="icon brand-icon" aria-hidden="true"><use href="#icon-github"></use></svg></a>
+                <a href="mailto:your.email@example.com" aria-label="Email" title="Replace with your email address"><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-wrap" data-reveal data-reveal-delay="120">
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="form-heading">
+                <h3>Send a message</h3>
+                <p>All fields are required.</p>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="full-name">Full Name</label>
+                  <input type="text" id="full-name" name="fullName" placeholder="Your full name" autocomplete="name" aria-describedby="full-name-error">
+                  <span class="form-error" id="full-name-error"></span>
+                </div>
+                <div class="form-group">
+                  <label for="email">Email Address</label>
+                  <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" aria-describedby="email-error">
+                  <span class="form-error" id="email-error"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" placeholder="What is this about?" aria-describedby="subject-error">
+                <span class="form-error" id="subject-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="6" placeholder="Write your message here..." aria-describedby="message-error"></textarea>
+                <span class="form-error" id="message-error"></span>
+              </div>
+
+              <button class="btn btn-primary btn-submit" type="submit">
+                Send Message
+                <svg class="icon" aria-hidden="true"><use href="#icon-send"></use></svg>
+              </button>
+
+              <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+              <p class="form-note">
+                <svg class="icon" aria-hidden="true"><use href="#icon-lightbulb"></use></svg>
+                This form is a front-end demonstration. No email is sent unless a backend service is connected.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================= FOOTER ============================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#home" aria-label="Go to home">
+          <span class="brand-mark">B2</span>
+          <span class="brand-copy">
+            <span class="brand-name">Prince Errol</span>
+            <span class="brand-sub">Computer Engineering</span>
+          </span>
+        </a>
+        <p>Turning ideas into innovation, one line of code at a time.</p>
+        <div class="footer-socials">
+          <a href="mailto:your.email@example.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg></a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="icon brand-icon" aria-hidden="true"><use href="#icon-facebook"></use></svg></a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon brand-icon" aria-hidden="true"><use href="#icon-linkedin"></use></svg></a>
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon brand-icon" aria-hidden="true"><use href="#icon-github"></use></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h3>Explore</h3>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+      </div>
+
+      <div class="footer-links">
+        <h3>More</h3>
+        <a href="#achievements">Achievements</a>
+        <a href="#experience">Experience</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="footer-cta">
+        <h3>Let's connect</h3>
+        <p>Open to opportunities and collaborations.</p>
+        <a class="btn btn-secondary btn-sm" href="#contact">Contact Me <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> Prince Errol Modimel M. Raymundo. All rights reserved.</p>
+      <p>Designed &amp; developed with <span class="heart">♥</span> and curiosity.</p>
+    </div>
+  </footer>
+
+  <!-- Floating controls -->
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"></use></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============================= PROJECT MODAL ============================= -->
+  <div class="modal" id="project-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" data-modal-close aria-label="Close project details">
+        <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+      </button>
+
+      <div class="modal-media">
+        <img id="modal-image" src="images/taxcycle.svg" alt="" width="1200" height="800">
+        <span class="modal-category" id="modal-category">Embedded Systems</span>
+      </div>
+
+      <div class="modal-content">
+        <div class="modal-tabs" role="tablist" aria-label="Project information">
+          <button class="modal-tab active" type="button" role="tab" aria-selected="true" aria-controls="modal-overview" data-modal-tab-btn="overview" id="tab-overview">Overview</button>
+          <button class="modal-tab" type="button" role="tab" aria-selected="false" aria-controls="modal-details" data-modal-tab-btn="details" id="tab-details">Details</button>
+        </div>
+
+        <div class="modal-panel" id="modal-overview" role="tabpanel" aria-labelledby="tab-overview">
+          <h3 id="modal-title">Project Title</h3>
+          <p class="modal-subtitle" id="modal-subtitle"></p>
+          <p id="modal-description"></p>
+          <h4>Technologies</h4>
+          <div class="tech-tags" id="modal-tech"></div>
+          <h4>My contribution</h4>
+          <p id="modal-contribution"></p>
+        </div>
+
+        <div class="modal-panel" id="modal-details" role="tabpanel" aria-labelledby="tab-details" hidden>
+          <h3>Project details</h3>
+          <p id="modal-detail-summary"></p>
+          <ul class="modal-list" id="modal-highlights"></ul>
+          <div class="modal-callout">
+            <svg class="icon" aria-hidden="true"><use href="#icon-lightbulb"></use></svg>
+            <p>Live project links and screenshots are placeholders. Replace them in <code>index.html</code> and the <code>projects</code> data in <code>js/script.js</code>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript">JavaScript is disabled. Some interactive features, such as the project modal and theme toggle, will not work.</div>
+  </noscript>
+</body>
+</html>

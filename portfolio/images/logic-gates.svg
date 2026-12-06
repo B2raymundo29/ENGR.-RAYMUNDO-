@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Interactive Logic Gates Learning System placeholder</title>
+  <desc id="desc">A stylized browser mockup showing digital logic gates, a truth table, and a Boolean expression.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF0F5"/>
+      <stop offset=".55" stop-color="#FAE7EF"/>
+      <stop offset="1" stop-color="#EFC9D8"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C2577F"/>
+      <stop offset="1" stop-color="#EC8EAD"/>
+    </linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#EC8EAD" opacity=".18"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#dots)"/>
+  <circle cx="1060" cy="110" r="180" fill="#F8BBD0" opacity=".25"/>
+  <circle cx="120" cy="710" r="200" fill="#EC8EAD" opacity=".12"/>
+  <g transform="translate(110 90)">
+    <rect width="980" height="620" rx="28" fill="#ffffff" stroke="#EFC9D8"/>
+    <rect x="0" y="0" width="980" height="62" rx="28" fill="#FFF7FA"/>
+    <rect x="0" y="34" width="980" height="28" fill="#FFF7FA"/>
+    <circle cx="34" cy="31" r="6" fill="#ff6b6b"/>
+    <circle cx="56" cy="31" r="6" fill="#ffd166"/>
+    <circle cx="78" cy="31" r="6" fill="#4ade80"/>
+    <rect x="112" y="18" width="300" height="26" rx="13" fill="#FBF0F5"/>
+    <text x="126" y="36" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#BFA0AE">logic-lab.local / gates</text>
+    <text x="46" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#4A3540">Logic Gate Explorer</text>
+    <text x="46" y="140" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#BFA0AE">Learn AND, OR, NOT, NAND, NOR, XOR through interactive truth tables.</text>
+    <rect x="46" y="174" width="280" height="150" rx="18" fill="#FFF7FA" stroke="#F5DCE6"/>
+    <text x="70" y="206" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#BFA0AE" letter-spacing="1.5">GATE PALETTE</text>
+    <g fill="#C2577F">
+      <rect x="70" y="226" width="70" height="34" rx="9" fill="#FFF4F8"/>
+      <text x="88" y="249" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">AND</text>
+      <rect x="152" y="226" width="62" height="34" rx="9" fill="#FFF0F5"/>
+      <text x="172" y="249" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">OR</text>
+      <rect x="226" y="226" width="70" height="34" rx="9" fill="#F5E7F0"/>
+      <text x="246" y="249" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">NOT</text>
+      <rect x="70" y="272" width="70" height="34" rx="9" fill="#e8fff4"/>
+      <text x="82" y="295" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">NAND</text>
+      <rect x="152" y="272" width="62" height="34" rx="9" fill="#fff4df"/>
+      <text x="172" y="295" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">XOR</text>
+    </g>
+    <rect x="350" y="174" width="586" height="260" rx="18" fill="#4A3540"/>
+    <text x="378" y="208" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#D98BA6" letter-spacing="2">WORKSPACE • A AND B</text>
+    <g stroke="#F8BBD0" stroke-width="3" fill="none">
+      <path d="M430 300h58"/>
+      <path d="M430 348h58"/>
+      <path d="M488 278v92c40 0 70-20 70-46s-30-46-70-46Z" fill="#B04A72"/>
+      <path d="M558 324h58"/>
+    </g>
+    <text x="402" y="306" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#FFF0F5">A</text>
+    <text x="402" y="354" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#FFF0F5">B</text>
+    <text x="506" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#fff">AND</text>
+    <circle cx="624" cy="324" r="7" fill="#4ade80"/>
+    <text x="646" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" fill="#fff">Q = 1</text>
+    <text x="378" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#E8B7C9">Boolean expression: <tspan fill="#F8BBD0" font-family="Consolas, monospace">Q = A • B</tspan></text>
+    <rect x="46" y="462" width="890" height="120" rx="18" fill="#FFF7FA" stroke="#F5DCE6"/>
+    <text x="70" y="494" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#BFA0AE" letter-spacing="1.5">TRUTH TABLE</text>
+    <g font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#6B4453">
+      <text x="94" y="528">A</text><text x="194" y="528">B</text><text x="294" y="528">A • B</text>
+      <text x="94" y="558">0</text><text x="194" y="558">0</text><text x="294" y="558">0</text>
+      <text x="394" y="528">A</text><text x="494" y="528">B</text><text x="594" y="528">A + B</text>
+      <text x="394" y="558">0</text><text x="494" y="558">1</text><text x="594" y="558">1</text>
+      <text x="694" y="528">K-Map</text>
+      <text x="694" y="558" fill="#EC8EAD">A′B + AB′</text>
+    </g>
+    <text x="46" y="608" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#BFA0AE">HTML • CSS • JavaScript • Interactive learning</text>
+  </g>
+</svg>

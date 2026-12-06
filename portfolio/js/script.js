@@ -1,0 +1,661 @@
+/* =========================================================
+   Prince Errol Raymundo | Personal E-Portfolio
+   Main JavaScript file
+   ========================================================= */
+
+"use strict";
+
+// Add a class so reveal animations only hide content when JavaScript is available.
+document.documentElement.classList.add("js");
+
+/* ---------- Small helpers ---------- */
+const $ = (selector, context = document) => context.querySelector(selector);
+const $$ = (selector, context = document) => Array.from(context.querySelectorAll(selector));
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function readStorage(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch (error) {
+    return null;
+  }
+}
+
+function writeStorage(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (error) {
+    // Storage may be unavailable in private mode. The site still works without it.
+  }
+}
+
+/* =========================================================
+   1. Theme toggle (light / dark mode)
+   ========================================================= */
+const themeToggle = $("#theme-toggle");
+const themeMeta = $('meta[name="theme-color"]');
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  if (themeToggle) {
+    const isDark = theme === "dark";
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+  }
+  if (themeMeta) {
+    themeMeta.setAttribute("content", theme === "dark" ? "#2a1220" : "#C2577F");
+  }
+}
+
+const savedTheme = readStorage("portfolio-theme");
+applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+    applyTheme(next);
+    writeStorage("portfolio-theme", next);
+  });
+}
+
+/* =========================================================
+   2. Responsive navigation menu
+   ========================================================= */
+const header = $("#site-header");
+const navToggle = $("#nav-toggle");
+const primaryNav = $("#primary-nav");
+
+function closeMenu() {
+  if (!header || !navToggle) return;
+  header.classList.remove("nav-open");
+  navToggle.setAttribute("aria-expanded", "false");
+  navToggle.setAttribute("aria-label", "Open navigation menu");
+  document.body.classList.remove("menu-open");
+}
+
+function openMenu() {
+  if (!header || !navToggle) return;
+  header.classList.add("nav-open");
+  navToggle.setAttribute("aria-expanded", "true");
+  navToggle.setAttribute("aria-label", "Close navigation menu");
+  document.body.classList.add("menu-open");
+}
+
+if (navToggle) {
+  navToggle.addEventListener("click", () => {
+    const isOpen = navToggle.getAttribute("aria-expanded") === "true";
+    if (isOpen) {
+      closeMenu();
+    } else {
+      openMenu();
+    }
+  });
+}
+
+if (primaryNav) {
+  primaryNav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) closeMenu();
+  });
+}
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 1120) closeMenu();
+});
+
+/* =========================================================
+   3. Smooth scrolling for internal links
+   ========================================================= */
+$$('a[href^="#"]:not(.skip-link)').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const hash = link.getAttribute("href");
+    if (!hash || hash === "#") return;
+
+    const target = document.querySelector(hash);
+    if (!target) return;
+
+    event.preventDefault();
+    target.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start"
+    });
+    closeMenu();
+  });
+});
+
+/* =========================================================
+   4. Active navigation link + sticky header state
+   ========================================================= */
+const navLinks = $$(".nav-link");
+const navLinkById = new Map();
+
+navLinks.forEach((link) => {
+  const id = link.getAttribute("href")?.replace("#", "");
+  if (id) navLinkById.set(id, link);
+});
+
+function setActiveNav(id) {
+  navLinks.forEach((link) => {
+    link.classList.toggle("active", link === navLinkById.get(id));
+  });
+}
+
+const observedSections = $$("main section[id]");
+if ("IntersectionObserver" in window && observedSections.length) {
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActiveNav(entry.target.id);
+      });
+    },
+    { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+  );
+
+  observedSections.forEach((section) => sectionObserver.observe(section));
+}
+
+const backToTop = $("#back-to-top");
+
+function handleScroll() {
+  const scrollY = window.scrollY || window.pageYOffset;
+  if (header) header.classList.toggle("scrolled", scrollY > 10);
+  if (backToTop) backToTop.classList.toggle("visible", scrollY > 450);
+}
+
+window.addEventListener("scroll", handleScroll, { passive: true });
+handleScroll();
+
+/* =========================================================
+   5. Scroll-to-top button
+   ========================================================= */
+if (backToTop) {
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: reduceMotion ? "auto" : "smooth"
+    });
+  });
+}
+
+/* =========================================================
+   6. Typing animation in the hero section
+   ========================================================= */
+const typingElement = $("#typing-text");
+const typingPhrases = [
+  "Computer Engineering Graduate",
+  "Aspiring Web Developer",
+  "Technology Enthusiast",
+  "Future IT Professional"
+];
+
+if (typingElement) {
+  if (reduceMotion) {
+    typingElement.textContent = typingPhrases[0];
+  } else {
+    let phraseIndex = 0;
+    let characterIndex = 0;
+    let deleting = false;
+
+    const runTyping = () => {
+      const phrase = typingPhrases[phraseIndex];
+
+      if (!deleting) {
+        characterIndex += 1;
+        typingElement.textContent = phrase.slice(0, characterIndex);
+
+        if (characterIndex === phrase.length) {
+          deleting = true;
+          window.setTimeout(runTyping, 1700);
+          return;
+        }
+        window.setTimeout(runTyping, 75);
+      } else {
+        characterIndex -= 1;
+        typingElement.textContent = phrase.slice(0, characterIndex);
+
+        if (characterIndex === 0) {
+          deleting = false;
+          phraseIndex = (phraseIndex + 1) % typingPhrases.length;
+          window.setTimeout(runTyping, 350);
+          return;
+        }
+        window.setTimeout(runTyping, 38);
+      }
+    };
+
+    runTyping();
+  }
+}
+
+/* =========================================================
+   7. Scroll-triggered reveal animations
+   ========================================================= */
+const revealElements = $$("[data-reveal]");
+
+if (reduceMotion) {
+  revealElements.forEach((element) => element.classList.add("revealed"));
+} else if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("revealed");
+        revealObserver.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -50px 0px" }
+  );
+
+  revealElements.forEach((element) => {
+    const delay = element.dataset.revealDelay;
+    if (delay) element.style.setProperty("--reveal-delay", `${delay}ms`);
+    revealObserver.observe(element);
+  });
+} else {
+  revealElements.forEach((element) => element.classList.add("revealed"));
+}
+
+/* =========================================================
+   8. Animated skill progress bars
+   ========================================================= */
+const skillRows = $$(".skill-row");
+
+if ("IntersectionObserver" in window && skillRows.length) {
+  const skillObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        const row = entry.target;
+        const level = Math.min(100, Math.max(0, Number(row.dataset.level) || 0));
+        const fill = $(".skill-fill", row);
+
+        if (fill) fill.style.width = `${level}%`;
+        skillObserver.unobserve(row);
+      });
+    },
+    { threshold: 0.35 }
+  );
+
+  skillRows.forEach((row) => skillObserver.observe(row));
+} else {
+  skillRows.forEach((row) => {
+    const level = Math.min(100, Math.max(0, Number(row.dataset.level) || 0));
+    const fill = $(".skill-fill", row);
+    if (fill) fill.style.width = `${level}%`;
+  });
+}
+
+/* =========================================================
+   9. Animated hero statistics
+   ========================================================= */
+function animateCount(element) {
+  const target = Number(element.dataset.count) || 0;
+  const duration = 900;
+  let startTime = null;
+
+  const step = (timestamp) => {
+    if (!startTime) startTime = timestamp;
+    const progress = Math.min((timestamp - startTime) / duration, 1);
+    element.textContent = String(Math.round(progress * target));
+
+    if (progress < 1) requestAnimationFrame(step);
+  };
+
+  requestAnimationFrame(step);
+}
+
+const counterElements = $$("[data-count]");
+if (!reduceMotion && "IntersectionObserver" in window && counterElements.length) {
+  const counterObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        animateCount(entry.target);
+        counterObserver.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.5 }
+  );
+
+  counterElements.forEach((counter) => counterObserver.observe(counter));
+}
+
+/* =========================================================
+   10. Project filtering
+   ========================================================= */
+const filterButtons = $$(".filter-btn");
+const projectCards = $$(".project-card");
+const projectEmpty = $("#project-empty");
+
+filterButtons.forEach((button) => {
+  button.setAttribute("aria-pressed", String(button.classList.contains("active")));
+
+  button.addEventListener("click", () => {
+    const filter = button.dataset.filter || "all";
+
+    filterButtons.forEach((item) => {
+      const isActive = item === button;
+      item.classList.toggle("active", isActive);
+      item.setAttribute("aria-pressed", String(isActive));
+    });
+
+    let visibleCount = 0;
+
+    projectCards.forEach((card) => {
+      const show = filter === "all" || card.dataset.category === filter;
+      card.classList.toggle("is-hidden", !show);
+
+      if (show) {
+        visibleCount += 1;
+        // Restart the card entrance animation after filtering.
+        card.style.animation = "none";
+        void card.offsetWidth;
+        card.style.animation = "";
+      }
+    });
+
+    if (projectEmpty) projectEmpty.hidden = visibleCount !== 0;
+  });
+});
+
+/* =========================================================
+   11. Project details modal
+   ========================================================= */
+const projectData = {
+  taxcycle: {
+    title: "TAXCYCLE",
+    subtitle: "An Innovative Tricycle Metering System for Fair Fare Monitoring",
+    category: "Embedded Systems",
+    image: "images/taxcycle.svg",
+    description:
+      "An embedded-system-based tricycle fare metering solution designed to improve fare transparency, distance monitoring, and accurate fare computation.",
+    tech: ["ESP32", "GPS NEO-M8N", "C/C++", "GLCD 128×64", "DS3231 RTC"],
+    contribution: "System design, hardware integration, programming, and project documentation.",
+    detailSummary:
+      "TAXCYCLE explores how affordable embedded hardware can make tricycle fares easier to understand and verify for both drivers and passengers.",
+    highlights: [
+      "Designed a fare-monitoring concept for tricycle transport.",
+      "Integrated the ESP32 with GPS NEO-M8N, GLCD 128×64, and DS3231 RTC.",
+      "Focused on fare transparency, distance monitoring, and accurate computation.",
+      "Handled system design, hardware integration, programming, and documentation."
+    ]
+  },
+  "logic-gates": {
+    title: "Interactive Logic Gates Learning System",
+    subtitle: "A visual way to learn digital logic",
+    category: "Web Development",
+    image: "images/logic-gates.svg",
+    description:
+      "An interactive educational web application designed to help students understand digital logic gates through truth tables, Boolean expressions, and Karnaugh maps.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    contribution: "Interface design and development of interactive learning features.",
+    detailSummary:
+      "This project turns abstract digital logic concepts into an interactive study tool for students who learn best by experimenting.",
+    highlights: [
+      "Created an interactive learning interface for digital logic gates.",
+      "Included truth tables, Boolean expressions, and Karnaugh maps.",
+      "Built with HTML, CSS, and JavaScript without a framework.",
+      "Contributed interface design and interactive learning features."
+    ]
+  },
+  birthday: {
+    title: "Interactive Birthday Invitation Website",
+    subtitle: "A small idea with a lot of personality",
+    category: "Web Development",
+    image: "images/birthday-website.svg",
+    description:
+      "A creative and interactive website featuring an animated birthday greeting, personalized messages, and interactive buttons.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    contribution: "Web design, front-end development, and interactive functionality.",
+    detailSummary:
+      "A playful front-end project that uses animation and interaction to turn a simple invitation into a memorable experience.",
+    highlights: [
+      "Created an animated birthday greeting with personalized messages.",
+      "Added interactive buttons and playful visual effects.",
+      "Built with HTML, CSS, and JavaScript.",
+      "Contributed web design, front-end development, and interactivity."
+    ]
+  }
+};
+
+const projectModal = $("#project-modal");
+const modalDialog = $(".modal-dialog", projectModal);
+const modalImage = $("#modal-image");
+const modalCategory = $("#modal-category");
+const modalTitle = $("#modal-title");
+const modalSubtitle = $("#modal-subtitle");
+const modalDescription = $("#modal-description");
+const modalTech = $("#modal-tech");
+const modalContribution = $("#modal-contribution");
+const modalDetailSummary = $("#modal-detail-summary");
+const modalHighlights = $("#modal-highlights");
+const modalTabButtons = $$("[data-modal-tab-btn]", projectModal);
+const modalPanels = $$(".modal-panel", projectModal);
+let lastFocusedElement = null;
+
+function setModalTab(tabName) {
+  modalTabButtons.forEach((button) => {
+    const isActive = button.dataset.modalTabBtn === tabName;
+    button.classList.toggle("active", isActive);
+    button.setAttribute("aria-selected", String(isActive));
+  });
+
+  modalPanels.forEach((panel) => {
+    panel.hidden = panel.id !== `modal-${tabName}`;
+  });
+}
+
+function openProjectModal(projectId, tabName = "overview") {
+  const project = projectData[projectId];
+  if (!project || !projectModal) return;
+
+  lastFocusedElement = document.activeElement;
+
+  if (modalImage) {
+    modalImage.src = project.image;
+    modalImage.alt = `${project.title} project preview`;
+  }
+  if (modalCategory) modalCategory.textContent = project.category;
+  if (modalTitle) modalTitle.textContent = project.title;
+  if (modalSubtitle) modalSubtitle.textContent = project.subtitle;
+  if (modalDescription) modalDescription.textContent = project.description;
+  if (modalContribution) modalContribution.textContent = project.contribution;
+  if (modalDetailSummary) modalDetailSummary.textContent = project.detailSummary;
+
+  if (modalTech) {
+    modalTech.replaceChildren(
+      ...project.tech.map((item) => {
+        const tag = document.createElement("span");
+        tag.textContent = item;
+        return tag;
+      })
+    );
+  }
+
+  if (modalHighlights) {
+    modalHighlights.replaceChildren(
+      ...project.highlights.map((item) => {
+        const listItem = document.createElement("li");
+        listItem.textContent = item;
+        return listItem;
+      })
+    );
+  }
+
+  setModalTab(tabName);
+  projectModal.classList.add("open");
+  projectModal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+
+  const closeButton = $(".modal-close", projectModal);
+  if (closeButton) closeButton.focus();
+}
+
+function closeProjectModal() {
+  if (!projectModal) return;
+  projectModal.classList.remove("open");
+  projectModal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("modal-open");
+
+  if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+    lastFocusedElement.focus();
+  }
+}
+
+$$("[data-modal-open]").forEach((trigger) => {
+  trigger.addEventListener("click", () => {
+    openProjectModal(trigger.dataset.modalOpen, trigger.dataset.modalTab || "overview");
+  });
+});
+
+$$("[data-modal-close]", projectModal).forEach((closer) => {
+  closer.addEventListener("click", closeProjectModal);
+});
+
+modalTabButtons.forEach((button) => {
+  button.addEventListener("click", () => setModalTab(button.dataset.modalTabBtn));
+});
+
+function trapModalFocus(event) {
+  if (!projectModal || !projectModal.classList.contains("open") || event.key !== "Tab") return;
+
+  const focusable = $$(
+    'button:not([disabled]), [href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    modalDialog
+  ).filter((element) => element.offsetParent !== null);
+
+  if (!focusable.length) return;
+
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
+/* =========================================================
+   12. Contact form validation
+   ========================================================= */
+const contactForm = $("#contact-form");
+const formStatus = $("#form-status");
+const formFields = contactForm ? $$("input, textarea", contactForm) : [];
+
+function getFieldError(field) {
+  const value = field.value.trim();
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!value) return "This field is required.";
+
+  if (field.id === "full-name" && value.length < 2) {
+    return "Please enter your full name.";
+  }
+  if (field.id === "email" && !emailPattern.test(value)) {
+    return "Please enter a valid email address.";
+  }
+  if (field.id === "subject" && value.length < 3) {
+    return "Please add a short subject.";
+  }
+  if (field.id === "message" && value.length < 10) {
+    return "Please write at least 10 characters.";
+  }
+
+  return "";
+}
+
+function showFieldError(field, message) {
+  const errorElement = document.getElementById(`${field.id}-error`);
+  field.classList.toggle("invalid", Boolean(message));
+  field.setAttribute("aria-invalid", message ? "true" : "false");
+
+  if (errorElement) errorElement.textContent = message;
+}
+
+function validateField(field) {
+  const message = getFieldError(field);
+  showFieldError(field, message);
+  return !message;
+}
+
+function setFormStatus(message, type) {
+  if (!formStatus) return;
+  formStatus.textContent = message;
+  formStatus.className = `form-status show ${type}`;
+}
+
+if (contactForm) {
+  formFields.forEach((field) => {
+    field.addEventListener("input", () => {
+      if (field.classList.contains("invalid")) showFieldError(field, "");
+    });
+
+    field.addEventListener("blur", () => {
+      if (field.value.trim()) validateField(field);
+    });
+  });
+
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    // Validate every field so all errors are visible at once.
+    const results = formFields.map((field) => validateField(field));
+    const isValid = results.every(Boolean);
+
+    if (!isValid) {
+      setFormStatus("Please review the highlighted fields and try again.", "error");
+      const firstInvalid = formFields.find((field) => field.classList.contains("invalid"));
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    // There is no backend in this project, so we do not claim that an email was sent.
+    setFormStatus(
+      "Thank you! This is a front-end demonstration, so no email was actually sent. Connect a backend service or edit the form handler to enable real delivery.",
+      "success"
+    );
+
+    contactForm.reset();
+    formFields.forEach((field) => showFieldError(field, ""));
+  });
+}
+
+/* =========================================================
+   13. Global keyboard behaviour
+   ========================================================= */
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    if (projectModal && projectModal.classList.contains("open")) {
+      closeProjectModal();
+    } else {
+      closeMenu();
+    }
+  }
+
+  trapModalFocus(event);
+});
+
+/* =========================================================
+   14. Footer year and small UI feedback
+   ========================================================= */
+const yearElement = $("#current-year");
+if (yearElement) yearElement.textContent = String(new Date().getFullYear());
+
+const toast = $("#toast");
+let toastTimer = null;
+
+function showToast(message) {
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add("show");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+$$('a[download]').forEach((link) => {
+  link.addEventListener("click", () => showToast("Your resume download is starting."));
+});
