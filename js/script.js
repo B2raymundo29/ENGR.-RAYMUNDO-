@@ -59,6 +59,39 @@ if (themeToggle) {
   });
 }
 
+/* Background music */
+const musicToggle = $("#music-toggle");
+const backgroundMusic = $("#background-music");
+
+function setMusicPlaying(isPlaying) {
+  if (musicToggle) {
+    musicToggle.setAttribute("aria-pressed", String(isPlaying));
+    musicToggle.setAttribute("aria-label", isPlaying ? "Pause background music" : "Play background music");
+  }
+
+  if (!backgroundMusic) return;
+
+  if (isPlaying) {
+    backgroundMusic.volume = 0.35;
+    backgroundMusic.play().catch(() => {
+      // Autoplay may be blocked until the visitor interacts with the page.
+      if (musicToggle) {
+        musicToggle.setAttribute("aria-pressed", "false");
+        musicToggle.setAttribute("aria-label", "Play background music");
+      }
+    });
+  } else {
+    backgroundMusic.pause();
+  }
+}
+
+if (musicToggle && backgroundMusic) {
+  musicToggle.addEventListener("click", () => {
+    const isPlaying = musicToggle.getAttribute("aria-pressed") === "true";
+    setMusicPlaying(!isPlaying);
+  });
+}
+
 /* =========================================================
    2. Responsive navigation menu
    ========================================================= */

@@ -473,6 +473,15 @@ section[id] {
   display: block;
 }
 
+.music-toggle .icon-music,
+.music-toggle[aria-pressed="true"] .icon-music-off {
+  display: none;
+}
+
+.music-toggle[aria-pressed="true"] .icon-music {
+  display: block;
+}
+
 .nav-toggle {
   display: none;
 }

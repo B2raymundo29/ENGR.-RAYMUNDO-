@@ -26,6 +26,8 @@
     <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
     <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="icon-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="icon-music-off" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="m3 3 18 18"/></symbol>
     <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
     <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
@@ -97,6 +99,10 @@
       </nav>
 
       <div class="nav-actions">
+        <button class="theme-toggle music-toggle" id="music-toggle" type="button" aria-label="Play background music" aria-pressed="false">
+          <svg class="icon icon-music" aria-hidden="true"><use href="#icon-music"></use></svg>
+          <svg class="icon icon-music-off" aria-hidden="true"><use href="#icon-music-off"></use></svg>
+        </button>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
           <svg class="icon icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
           <svg class="icon icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
@@ -1081,5 +1087,7 @@
   <noscript>
     <div class="noscript">JavaScript is disabled. Some interactive features, such as the project modal and theme toggle, will not work.</div>
   </noscript>
+
+  <audio id="background-music" src="Audio.mp4" loop preload="none"></audio>
 </body>
 </html>
