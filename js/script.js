@@ -641,6 +641,24 @@ if (contactForm) {
   });
 }
 
+/* Direct email option: opens the visitor's email app with the message prefilled. */
+const directEmailButton = $("#email-direct");
+
+if (directEmailButton && contactForm) {
+  directEmailButton.addEventListener("click", () => {
+    const name = $("#full-name")?.value.trim() ?? "";
+    const email = $("#email")?.value.trim() ?? "";
+    const subject = $("#subject")?.value.trim() || "Message from your e-portfolio";
+    const message = $("#message")?.value.trim() ?? "";
+    const body = [message, "", name ? `From: ${name}` : "", email ? `Reply to: ${email}` : ""]
+      .join("\n")
+      .trim();
+
+    const mailto = `mailto:princeerrolmodimelraymundo@sksu.edu.ph?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+  });
+}
+
 /* =========================================================
    13. Global keyboard behaviour
    ========================================================= */
