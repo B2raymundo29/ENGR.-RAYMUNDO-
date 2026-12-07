@@ -3167,7 +3167,78 @@ html.js [data-reveal].revealed {
   }
 }
 
-/* ---------- 25. Reduced motion ---------- */
+/* ---------- 25. Floating heart interactions ---------- */
+.click-heart {
+  position: fixed;
+  z-index: 1600;
+  pointer-events: none;
+  line-height: 1;
+  user-select: none;
+  transform: translate(-50%, -50%);
+  animation: heartRise 1.1s var(--ease) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes heartRise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--drift, 0px)), calc(-50% - 150px)) scale(1.15) rotate(var(--rot, 20deg));
+  }
+}
+
+/* Ambient background hearts (hero) */
+.bg-heart {
+  position: absolute;
+  bottom: -3rem;
+  pointer-events: none;
+  line-height: 1;
+  animation-name: bgHeartFloat;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes bgHeartFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  8% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--x, 0px), -110vh, 0) rotate(var(--r, 30deg));
+  }
+}
+
+/* Subtle pink glow on interactive elements */
+.btn:hover,
+.filter-btn:hover,
+.theme-toggle:hover,
+.nav-toggle:hover,
+.project-image-btn:hover,
+.hero-socials a:hover,
+.contact-socials a:hover,
+.footer-socials a:hover,
+.project-card:hover {
+  box-shadow: 0 0 0 4px rgba(248, 187, 208, 0.45), 0 16px 38px rgba(236, 142, 173, 0.35);
+}
+
+/* ---------- 26. Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

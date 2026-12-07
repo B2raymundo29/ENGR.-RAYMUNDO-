@@ -599,7 +599,7 @@ if (contactForm) {
     });
   });
 
-  contactForm.addEventListener("submit", (event) => {
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     // Validate every field so all errors are visible at once.
@@ -613,14 +613,31 @@ if (contactForm) {
       return;
     }
 
-    // There is no backend in this project, so we do not claim that an email was sent.
-    setFormStatus(
-      "Thank you! This is a front-end demonstration, so no email was actually sent. Connect a backend service or edit the form handler to enable real delivery.",
-      "success"
-    );
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+    if (submitButton) submitButton.disabled = true;
+    setFormStatus("Sending your message...", "success");
 
-    contactForm.reset();
-    formFields.forEach((field) => showFieldError(field, ""));
+    try {
+      // Formspree endpoint is set on the form's action attribute.
+      const response = await fetch(contactForm.action, {
+        method: "POST",
+        body: new FormData(contactForm),
+        headers: { Accept: "application/json" },
+      });
+
+      if (!response.ok) throw new Error("Request failed");
+
+      setFormStatus("Thank you! Your message has been sent.", "success");
+      contactForm.reset();
+      formFields.forEach((field) => showFieldError(field, ""));
+    } catch (error) {
+      setFormStatus(
+        "Sorry, something went wrong. Please try again or email me directly at princeerrolmodimelraymundo@sksu.edu.ph.",
+        "error"
+      );
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
   });
 }
 
@@ -659,3 +676,90 @@ function showToast(message) {
 $$('a[download]').forEach((link) => {
   link.addEventListener("click", () => showToast("Your resume download is starting."));
 });
+
+/* =========================================================
+   15. Floating heart interactions
+   ========================================================= */
+const heartGlyphs = ["♡", "♥", "💗", "💕"];
+const heartColors = ["#EC8EAD", "#F8BBD0", "#D96C93", "#C2577F", "#F4A7C2"];
+const maxHearts = 60;
+
+function activeHeartCount() {
+  return document.querySelectorAll(".click-heart").length;
+}
+
+function spawnHeart(x, y, options = {}) {
+  if (activeHeartCount() >= maxHearts) return;
+
+  const heart = document.createElement("span");
+  const size = options.size ?? 12 + Math.random() * 18;
+  const duration = options.duration ?? 0.9 + Math.random() * 0.7;
+
+  heart.className = "click-heart";
+  heart.textContent = heartGlyphs[Math.floor(Math.random() * heartGlyphs.length)];
+  heart.setAttribute("aria-hidden", "true");
+  heart.style.left = `${x}px`;
+  heart.style.top = `${y}px`;
+  heart.style.fontSize = `${size}px`;
+  heart.style.color = heartColors[Math.floor(Math.random() * heartColors.length)];
+  heart.style.setProperty("--drift", `${(Math.random() - 0.5) * (options.drift ?? 110)}px`);
+  heart.style.setProperty("--rot", `${(Math.random() - 0.5) * 80}deg`);
+  heart.style.animationDuration = `${duration}s`;
+
+  document.body.appendChild(heart);
+
+  // Remove after the animation so hearts never accumulate in the DOM.
+  heart.addEventListener("animationend", () => heart.remove(), { once: true });
+  window.setTimeout(() => heart.remove(), (duration + 0.5) * 1000);
+}
+
+function heartBurst(x, y, count) {
+  for (let i = 0; i < count; i += 1) {
+    window.setTimeout(() => {
+      spawnHeart(x, y, { size: 14 + Math.random() * 14, drift: 140 });
+    }, i * 45);
+  }
+}
+
+document.addEventListener("pointerdown", (event) => {
+  if (reduceMotion) return;
+
+  const clickable = event.target.closest(
+    'a, button, .project-card, .filter-btn, .theme-toggle, .nav-toggle, [role="button"]'
+  );
+
+  if (clickable) {
+    heartBurst(event.clientX, event.clientY, 5);
+  } else {
+    const tinyCount = 1 + Math.floor(Math.random() * 2);
+    for (let i = 0; i < tinyCount; i += 1) {
+      spawnHeart(event.clientX, event.clientY, { size: 9 + Math.random() * 7, drift: 60 });
+    }
+  }
+});
+
+/* Subtle ambient hearts drifting in the hero background */
+function initBackgroundHearts() {
+  if (reduceMotion) return;
+  const layer = $(".hero-bg");
+  if (!layer) return;
+
+  const colors = ["rgba(236, 142, 173, 0.18)", "rgba(248, 187, 208, 0.22)", "rgba(194, 87, 127, 0.12)"];
+
+  for (let i = 0; i < 8; i += 1) {
+    const heart = document.createElement("span");
+    heart.className = "bg-heart";
+    heart.setAttribute("aria-hidden", "true");
+    heart.textContent = i % 2 ? "♡" : "♥";
+    heart.style.left = `${Math.random() * 96}%`;
+    heart.style.fontSize = `${12 + Math.random() * 20}px`;
+    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+    heart.style.setProperty("--x", `${(Math.random() - 0.5) * 120}px`);
+    heart.style.setProperty("--r", `${(Math.random() - 0.5) * 90}deg`);
+    heart.style.animationDuration = `${16 + Math.random() * 14}s`;
+    heart.style.animationDelay = `${-Math.random() * 20}s`;
+    layer.appendChild(heart);
+  }
+}
+
+initBackgroundHearts();
